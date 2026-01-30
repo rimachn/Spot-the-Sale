@@ -1,0 +1,93 @@
+table promotions
+	lineageTag: a3422797-a596-40b9-a5a1-355b80a69839
+
+	column promo_id
+		dataType: string
+		isKey
+		lineageTag: 61493f28-24b8-4df4-807f-9174dc7cee73
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_name
+		dataType: string
+		lineageTag: 6401792e-a028-4e45-9956-48611b639249
+		summarizeBy: none
+		sourceColumn: promo_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f8ea8d8-224f-460d-a678-f6ff12d3e5b8
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30bb78fe-42ab-4ad1-b953-8e4148928bc9
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Start_Year = YEAR(promotions[start_date])
+		formatString: 0
+		lineageTag: 90d5f119-ceb5-47ab-9bf6-e6d2ad889b2f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Month = MONTH(promotions[start_date])
+		formatString: 0
+		lineageTag: 0168e7fe-1c5e-406a-9950-a2f4f8eb2a7e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_MonthName =
+			
+			FORMAT(promotions[start_date],"MMMM")
+		lineageTag: 09f726e1-0ab4-46e6-9841-7220e24f9235
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Start_Year Hierarchy'
+		lineageTag: 690e66c3-0c18-4c33-89dd-f1af4d67c0c9
+
+		level Start_Year
+			lineageTag: a5f771ea-026c-48fa-88eb-70a4578303f1
+			column: Start_Year
+
+		level Start_MonthName
+			lineageTag: e3742af0-16fd-4c60-b6df-6ddbde565efc
+			column: Start_MonthName
+
+	partition promotions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rimac\OneDrive\Desktop\Maven Data Drill\4. Spot the Sale\promotions\promotions.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"promo_id", type text}, {"promo_name", type text}, {"start_date", type date}, {"end_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

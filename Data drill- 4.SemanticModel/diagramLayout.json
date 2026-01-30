@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 288.77777777777771,
+            "y": 278.11111111111109
+          },
+          "nodeIndex": "orders",
+          "nodeLineageTag": "c53c2c47-39cd-416c-8e6d-bc39ef399441",
+          "size": {
+            "height": 239.77777777777783,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "promotions",
+          "nodeLineageTag": "a3422797-a596-40b9-a5a1-355b80a69839",
+          "size": {
+            "height": 214.22222222222223,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 612.77777777777771,
+            "y": 3.6111111111111427
+          },
+          "nodeIndex": "Measure",
+          "nodeLineageTag": "1d287fdb-a082-4f5b-9159-f5805607a98c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

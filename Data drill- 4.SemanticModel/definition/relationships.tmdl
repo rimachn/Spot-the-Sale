@@ -1,0 +1,4 @@
+relationship c802dcff-0ece-0fba-8223-f177fb5f243b
+	fromColumn: orders.Promo_id
+	toColumn: promotions.promo_id
+

@@ -1,0 +1,64 @@
+table orders
+	lineageTag: c53c2c47-39cd-416c-8e6d-bc39ef399441
+
+	column order_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 92147bb2-6f3b-45c4-af90-77a8da0fbb1f
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5859698d-1c6c-42f0-a0ee-ada940a9ded9
+		summarizeBy: none
+		sourceColumn: order_date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bddb8354-6e46-4b10-bcf7-32fdc99e10b3
+		summarizeBy: sum
+		sourceColumn: order_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promo_id =
+			
+			CALCULATE(
+			    MAX(promotions[promo_id]),
+			    FILTER(
+			        promotions,
+			        orders[order_date] >= promotions[start_date] &&
+			        orders[order_date] <= promotions[end_date]
+			    )
+			)
+		lineageTag: be7783ea-6bef-43bd-a1d2-386c8f9ada32
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rimac\OneDrive\Desktop\Maven Data Drill\4. Spot the Sale\promotions\orders.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"order_date", type date}, {"order_quantity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
